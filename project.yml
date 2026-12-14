@@ -1,0 +1,31 @@
+name: QRCapture
+options:
+  bundleIdPrefix: com.qrcapture
+  deploymentTarget:
+    iOS: "12.0"
+
+targets:
+  QRCapture:
+    type: application
+    platform: iOS
+    sources:
+      - QRCapture
+      - Shared
+    dependencies:
+      - target: BroadcastExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.qrcapture.app
+        INFOPLIST_FILE: QRCapture/Info.plist
+
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - BroadcastExtension
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.qrcapture.app.broadcast
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
