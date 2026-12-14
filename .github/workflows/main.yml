@@ -1,0 +1,41 @@
+name: build-ios
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar o projeto Xcode
+        run: xcodegen generate
+
+      - name: Compilar
+        run: |
+          xcodebuild -project QRCapture.xcodeproj \
+            -scheme QRCapture \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            -derivedDataPath build \
+            build
+
+      - name: Empacotar como .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/QRCapture.app Payload/
+          zip -qr QRCapture.ipa Payload
+
+      - name: Disponibilizar o .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: QRCapture-ipa
+          path: QRCapture.ipa
